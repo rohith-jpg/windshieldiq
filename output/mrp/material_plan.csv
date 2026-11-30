@@ -1,0 +1,6 @@
+material,unit,daily_need,need_30d,on_hand,lead_time_days,safety_stock,reorder_point,days_of_cover,action
+Ceramic Ink,kg,27.8,834.6,150.0,7,4.9,199.7,5.4,REORDER NOW
+Float Glass,lite,1158.5,34755.0,20000.0,10,240.3,11825.3,17.3,OK
+Mirror Bracket,ea,465.0,13950.0,9000.0,14,134.1,6644.1,19.4,OK
+Molding,ea,693.5,20805.0,-15.0,12,151.7,8473.7,-0.0,REORDER NOW
+PVB Interlayer,m2,744.0,22320.0,22000.0,21,262.8,15886.8,29.6,OK

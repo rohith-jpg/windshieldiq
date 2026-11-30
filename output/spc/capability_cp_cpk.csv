@@ -1,0 +1,17 @@
+line,variable,mean,std,Cp,Cpk
+ARG Assembly L1,autoclave_pressure_bar,12.04,0.253,1.05,1.0
+ARG Assembly L1,bend_time_s,38.02,0.797,1.05,1.04
+ARG Assembly L1,coating_thickness_nm,85.1,1.51,1.1,1.08
+ARG Assembly L1,furnace_temp_C,640.39,3.008,1.33,1.29
+Coating Connection L1,autoclave_pressure_bar,12.03,0.265,1.0,0.97
+Coating Connection L1,bend_time_s,38.14,0.797,1.05,0.99
+Coating Connection L1,coating_thickness_nm,85.19,1.6,1.04,1.0
+Coating Connection L1,furnace_temp_C,640.44,2.996,1.34,1.29
+Lamination Assembly L1,autoclave_pressure_bar,12.02,0.261,1.02,0.99
+Lamination Assembly L1,bend_time_s,38.05,0.775,1.08,1.05
+Lamination Assembly L1,coating_thickness_nm,85.09,1.472,1.13,1.11
+Lamination Assembly L1,furnace_temp_C,640.37,2.999,1.33,1.29
+Tempering Pre-Assembly L2,autoclave_pressure_bar,12.05,0.252,1.06,1.0
+Tempering Pre-Assembly L2,bend_time_s,38.09,0.797,1.05,1.01
+Tempering Pre-Assembly L2,coating_thickness_nm,85.11,1.547,1.08,1.05
+Tempering Pre-Assembly L2,furnace_temp_C,641.79,4.5,0.89,0.76

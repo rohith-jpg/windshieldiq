@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+data/windshieldiq.db
+data/ai4i2020.csv
+data/defects/
+runs/
+output/bi/
+output/maintenance/model.json
+output/maintenance/risk_scores.csv
+*.pt
+!models/defect_classifier.pt

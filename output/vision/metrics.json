@@ -1,0 +1,1 @@
+{"model":"YOLOv8n-cls","dataset":"NEU Surface Defect (1,800 images, 6 classes)","split":"80/20 stratified, seed 42","epochs":15,"val_images":360,"val_top1_accuracy":1.0}
