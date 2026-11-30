@@ -1,4 +1,4 @@
-line,variable,mean,std,Cp,Cpk
+line,variable,mean,std,Pp,Ppk
 ARG Assembly L1,autoclave_pressure_bar,12.04,0.253,1.05,1.0
 ARG Assembly L1,bend_time_s,38.02,0.797,1.05,1.04
 ARG Assembly L1,coating_thickness_nm,85.1,1.51,1.1,1.08

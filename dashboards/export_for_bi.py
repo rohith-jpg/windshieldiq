@@ -3,19 +3,20 @@
 Run after simulate.py:  python dashboards/export_for_bi.py
 Outputs: output/bi/*.csv  (load these into Power BI Desktop / Tableau Public / Excel for the web)
 """
-import sqlite3
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import get_engine  # noqa: E402
 OUT = ROOT / "output" / "bi"
 
 
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB)
+    con = get_engine()
     insp = pd.read_sql("""SELECT i.barcode, i.result, i.defect_type, i.confidence, i.inspected_ts,
                                  p.part_number, p.line, p.shift, p.prod_date,
                                  c.vehicle_model, c.glass_type, c.market
@@ -38,7 +39,6 @@ def run():
         .groupby(["week", "line"])[["units", "first_pass", "scrap", "rework"]].sum().reset_index()
     weekly["first_pass_yield_pct"] = (weekly.first_pass / weekly.units * 100).round(2)
     weekly.to_csv(OUT / "kpi_weekly_line.csv", index=False)   # for the Excel weekly report
-    con.close()
     tot = daily[["units", "first_pass", "scrap"]].sum()
     print(f"Units {tot.units:,} | first-pass yield {tot.first_pass / tot.units:.2%} | "
           f"scrap {tot.scrap / tot.units:.2%}  -> files in {OUT}")

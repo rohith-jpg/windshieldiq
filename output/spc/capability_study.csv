@@ -1,0 +1,17 @@
+line,variable,LSL,USL,n,mean,sigma_within,sigma_overall,Cp,Cpk,Pp,Ppk,AD_stat,AD_normal_at_5pct,ppm_out_of_spec
+Tempering Pre-Assembly L2,furnace_temp_C,628.0,652.0,720,641.789,2.981,4.5,1.342,1.142,0.889,0.756,10.915,False,12732.254
+Coating Connection L1,autoclave_pressure_bar,11.2,12.8,720,12.027,0.263,0.265,1.013,0.979,1.005,0.971,0.146,True,2705.991
+Coating Connection L1,bend_time_s,35.5,40.5,720,38.14,0.778,0.797,1.072,1.012,1.046,0.987,0.209,True,1991.752
+Lamination Assembly L1,autoclave_pressure_bar,11.2,12.8,720,12.025,0.264,0.261,1.01,0.979,1.022,0.991,0.314,True,2258.807
+Tempering Pre-Assembly L2,autoclave_pressure_bar,11.2,12.8,720,12.045,0.241,0.252,1.105,1.043,1.059,0.999,0.225,True,1750.312
+Coating Connection L1,coating_thickness_nm,80.0,90.0,720,85.19,1.579,1.6,1.055,1.015,1.041,1.002,0.413,True,1916.615
+ARG Assembly L1,autoclave_pressure_bar,11.2,12.8,720,12.038,0.252,0.253,1.058,1.007,1.053,1.003,0.426,True,1774.894
+Tempering Pre-Assembly L2,bend_time_s,35.5,40.5,720,38.088,0.809,0.797,1.029,0.993,1.046,1.009,0.21,True,1809.225
+ARG Assembly L1,bend_time_s,35.5,40.5,720,38.025,0.804,0.797,1.037,1.026,1.046,1.036,0.287,True,1712.556
+Lamination Assembly L1,bend_time_s,35.5,40.5,720,38.049,0.779,0.775,1.07,1.048,1.076,1.054,0.266,True,1281.667
+Tempering Pre-Assembly L2,coating_thickness_nm,80.0,90.0,720,85.105,1.521,1.547,1.096,1.072,1.077,1.055,0.139,True,1260.398
+ARG Assembly L1,coating_thickness_nm,80.0,90.0,720,85.101,1.527,1.51,1.092,1.069,1.104,1.082,0.392,True,950.702
+Lamination Assembly L1,coating_thickness_nm,80.0,90.0,720,85.09,1.394,1.472,1.196,1.174,1.132,1.112,0.805,False,697.154
+ARG Assembly L1,furnace_temp_C,628.0,652.0,720,640.394,2.993,3.008,1.336,1.293,1.33,1.286,0.186,True,75.861
+Coating Connection L1,furnace_temp_C,628.0,652.0,720,640.439,3.084,2.996,1.297,1.249,1.335,1.286,0.274,True,73.382
+Lamination Assembly L1,furnace_temp_C,628.0,652.0,720,640.371,3.037,2.999,1.317,1.276,1.334,1.293,0.375,True,71.23

@@ -1,0 +1,34 @@
+// WindshieldIQ – DAX measures for Power BI
+// Tables: load these CSVs from output/bi/ (Get Data > Text/CSV):
+//   kpi_daily_line_shift.csv  -> table name: KPI
+//   inspections.csv           -> table name: Inspections
+//   process_measurements.csv  -> table name: Process
+// Then: Modeling > New measure, and paste each measure below.
+
+Units = SUM ( KPI[units] )
+
+First Pass Yield % = DIVIDE ( SUM ( KPI[first_pass] ), [Units] )
+
+Scrap Rate % = DIVIDE ( SUM ( KPI[scrap] ), [Units] )
+
+Rework Rate % = DIVIDE ( SUM ( KPI[rework] ), [Units] )
+
+Defects = CALCULATE ( COUNTROWS ( Inspections ), Inspections[result] <> "PASS" )
+
+Defect Rate % = DIVIDE ( [Defects], COUNTROWS ( Inspections ) )
+
+Defect Share % =
+DIVIDE (
+    [Defects],
+    CALCULATE ( [Defects], REMOVEFILTERS ( Inspections[defect_type] ) )
+)
+
+Avg Furnace Temp C =
+CALCULATE ( AVERAGE ( Process[value] ), Process[variable] = "furnace_temp_C" )
+
+Furnace Readings Over 651 C =
+CALCULATE (
+    COUNTROWS ( Process ),
+    Process[variable] = "furnace_temp_C",
+    Process[value] > 651
+)

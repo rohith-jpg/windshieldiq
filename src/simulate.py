@@ -7,7 +7,7 @@ number of data errors are injected so the validation step has something to catch
 
 Run:  python src/simulate.py
 """
-import sqlite3
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -15,7 +15,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import describe, get_engine, reset_schema  # noqa: E402
 SEED = 42
 DAYS = 30
 START = datetime(2026, 11, 1)
@@ -155,18 +156,13 @@ def build(rng):
 def main():
     rng = np.random.default_rng(SEED)
     tables = build(rng)
-    DB.parent.mkdir(exist_ok=True)
-    if DB.exists():
-        DB.unlink()
-    con = sqlite3.connect(DB)
-    con.executescript((ROOT / "db" / "schema.sql").read_text())
+    engine = get_engine()
+    reset_schema(engine)
     for name, df in tables.items():
-        df.to_sql(name, con, if_exists="append", index=False)
-    con.commit()
-    con.close()
+        df.to_sql(name, engine, if_exists="append", index=False, method="multi", chunksize=2000)
     for name, df in tables.items():
         print(f"{name:22s} {len(df):>8,} rows")
-    print(f"Saved SIMULATED data to {DB}")
+    print(f"Saved SIMULATED data to {describe()}")
 
 
 if __name__ == "__main__":

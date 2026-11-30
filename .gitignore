@@ -11,4 +11,6 @@ output/bi/
 output/maintenance/model.json
 output/maintenance/risk_scores.csv
 *.pt
-!models/defect_classifier.pt
+!models/glass_defect_classifier.pt
+data/glass_patches/
+data/glass/

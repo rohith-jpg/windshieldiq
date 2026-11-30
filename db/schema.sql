@@ -1,4 +1,4 @@
--- WindshieldIQ mini-MES schema (SQLite; also valid PostgreSQL with minor type changes)
+-- WindshieldIQ mini-MES schema. Works unchanged in SQLite and PostgreSQL (see src/db.py)
 CREATE TABLE IF NOT EXISTS part_catalog (
     part_number   TEXT PRIMARY KEY,
     vehicle_model TEXT NOT NULL,

@@ -9,24 +9,29 @@ Pages (tabs):
 - SPC: furnace control chart with limits, out-of-control readings, Cp/Cpk
 - Maintenance: failure-prediction model metrics and drivers
 - Packing & MRP: packing lists, exceptions, material plan, abnormal-data report
-Production data is simulated (see README).
+- Log data: record stage scans and inspections live, then refresh the analytics
+Works with SQLite (default) or PostgreSQL (set DATABASE_URL). Production data is simulated (see README).
 """
 import json
-import sqlite3
+import subprocess
+import sys
+from datetime import datetime
 from pathlib import Path
 
 import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
+from sqlalchemy import text
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import describe, get_engine, has_data  # noqa: E402
+
 OUT = ROOT / "output"
-TRAINED = ROOT / "runs" / "classify" / "defects" / "weights" / "best.pt"
-WEIGHTS = TRAINED if TRAINED.exists() else ROOT / "models" / "defect_classifier.pt"
-CLASS_MAP = {"crazing": "Edge Crack", "inclusion": "Stone/Inclusion", "patches": "Print Defect",
-             "pitted_surface": "Chip", "rolled-in_scale": "Bubble", "scratches": "Scratch"}
+GLASS_WEIGHTS = ROOT / "models" / "glass_defect_classifier.onnx"
+GLASS_LABELS = {"point": "Point defects", "line": "Line defects", "area": "Area defects"}
+GLASS_COLORS = {"point": (31, 122, 140), "line": (183, 121, 31), "area": (192, 57, 43)}
 
 # Palette (checked for contrast on white): navy text, teal primary, red alert, grey secondary text
 NAVY, TEAL, RED, GREY = "#14213D", "#1F7A8C", "#C0392B", "#5B6573"
@@ -60,10 +65,19 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
-@st.cache_data
-def q(sql, params=()):
-    with sqlite3.connect(DB) as con:
-        return pd.read_sql(sql, con, params=params)
+@st.cache_data(ttl=60)
+def q(sql, params=None):
+    return pd.read_sql(text(sql), get_engine(), params=params or {})
+
+
+def run_steps(steps):
+    for step in steps:
+        subprocess.run([sys.executable, str(ROOT / step)], check=True, cwd=ROOT, capture_output=True)
+    st.cache_data.clear()
+
+
+ANALYTICS = ["src/validate.py", "dashboards/export_for_bi.py", "spc/spc_python.py",
+             "spc/capability_study.py", "packing/mixed_packing.py", "mrp/mrp.py"]
 
 
 def csv(path):
@@ -83,6 +97,36 @@ def info_cards(items):
     st.markdown(f'<div class="wiq-grid">{cells}</div>', unsafe_allow_html=True)
 
 
+@st.cache_resource
+def load_model(path):
+    from src.glass_model import GlassClassifier
+    return GlassClassifier(path)
+
+
+def scan_glass(model, img, threshold):
+    """Classify a grayscale glass image window by window. Returns (findings, overlay image)."""
+    from PIL import ImageDraw
+    w, h = img.size
+    if max(w, h) <= 200:
+        boxes = [(0, 0, w, h)]
+    else:
+        win = max(64, min(w, h) // 10)
+        stride = win // 2
+        boxes = [(x, y, x + win, y + win) for y in range(0, h - win + 1, stride) for x in range(0, w - win + 1, stride)]
+    probs = model.predict([img.crop(b) for b in boxes])
+    rows = []
+    for b, p in zip(boxes, probs):
+        label, conf = model.names[int(p.argmax())], float(p.max())
+        if label != "good" and conf >= threshold:
+            rows.append({"label": label, "confidence": conf, "x": b[0], "y": b[1], "box": b})
+    overlay = img.convert("RGB")
+    draw = ImageDraw.Draw(overlay)
+    for r in rows:
+        draw.rectangle(r["box"], outline=GLASS_COLORS[r["label"]], width=max(2, w // 300))
+    findings = pd.DataFrame(rows, columns=["label", "confidence", "x", "y", "box"]).drop(columns="box")
+    return findings, overlay
+
+
 def pill(result):
     return f'<span class="wiq-pill {result.lower()}">{result}</span>'
 
@@ -93,9 +137,14 @@ st.markdown(
     'SPC, predictive maintenance, packing and material planning.</p></div>',
     unsafe_allow_html=True)
 
-if not DB.exists():
-    st.error("Database not found. Run `python run_all.py` first.")
-    st.stop()
+if not has_data() or not (OUT / "bi" / "kpi_daily_line_shift.csv").exists():
+    with st.spinner("First launch: building the plant database and analytics (about a minute)..."):
+        try:
+            run_steps(["src/simulate.py"] + ANALYTICS)
+        except subprocess.CalledProcessError as e:
+            st.error(f"Setup failed: {e.stderr.decode()[-800:]}")
+            st.stop()
+    st.rerun()
 
 with st.sidebar:
     st.markdown("### :material/factory: Plant")
@@ -106,11 +155,13 @@ with st.sidebar:
     st.markdown("### :material/help: How to use")
     st.markdown("1. **Overview** for yield and scrap\n2. **SPC** for process alerts\n"
                 "3. **Part lookup** to trace a barcode\n4. **Inspect image** to classify a defect")
-    st.caption("Production data is simulated. Defect images: NEU dataset. Machine data: AI4I 2020.")
+    st.caption(f"Database: {describe()}")
+    st.caption("Production data is simulated. Glass images: GlassCoverDefectDataset. Machine data: AI4I 2020.")
 
 tabs = st.tabs([":material/monitoring: Overview", ":material/qr_code_scanner: Part lookup",
                 ":material/image_search: Inspect image", ":material/stacked_line_chart: SPC",
-                ":material/build: Maintenance", ":material/inventory_2: Packing & MRP"])
+                ":material/build: Maintenance", ":material/inventory_2: Packing & MRP",
+                ":material/edit_note: Log data"])
 
 # ---------------- Overview ----------------
 with tabs[0]:
@@ -137,7 +188,7 @@ with tabs[0]:
             tooltip=[alt.Tooltip("prod_date:T", title="Date"), "line:N",
                      alt.Tooltip("fpy:Q", title="FPY %", format=".2f")],
         ).properties(height=300)
-        st.altair_chart(chart, use_container_width=True)
+        st.altair_chart(chart, width="stretch")
         st.markdown('<p class="wiq-note">Tempering Pre-Assembly L2 dips on 19–23 Nov: the furnace ran hot '
                     '(see SPC).</p>', unsafe_allow_html=True)
 
@@ -154,7 +205,7 @@ with tabs[0]:
                 x=alt.X("defect:N", sort=None),
                 y=alt.Y("cum_pct:Q", title="Cumulative %", scale=alt.Scale(domain=[0, 100])))
             st.altair_chart(alt.layer(bars, line).resolve_scale(y="independent").properties(height=300),
-                            use_container_width=True)
+                            width="stretch")
         with right:
             st.markdown("#### Defect rate by line and shift (%)")
             heat = csv("spc/defect_rate_by_line_shift_pct.csv").melt(
@@ -167,7 +218,7 @@ with tabs[0]:
             txt = base.mark_text(fontSize=13, fontWeight="bold").encode(
                 text=alt.Text("rate:Q", format=".1f"),
                 color=alt.condition(alt.datum.rate > 6, alt.value("white"), alt.value(NAVY)))
-            st.altair_chart((hm + txt).properties(height=300), use_container_width=True)
+            st.altair_chart((hm + txt).properties(height=300), width="stretch")
 
 # ---------------- Part lookup ----------------
 with tabs[1]:
@@ -175,14 +226,14 @@ with tabs[1]:
     bc = st.text_input("Scan or type a part barcode", value="FY100001", max_chars=12).strip()
     if bc:
         part = q("SELECT p.*, c.vehicle_model, c.glass_type, c.market FROM parts p "
-                 "JOIN part_catalog c ON c.part_number = p.part_number WHERE p.barcode = ?", (bc,))
+                 "JOIN part_catalog c ON c.part_number = p.part_number WHERE p.barcode = :bc", {"bc": bc})
         if part.empty:
             st.warning("Barcode not found.")
         else:
             if len(part) > 1:
                 st.error(f"Duplicate barcode: {len(part)} records share this ID. Set the part aside.")
             p = part.iloc[0]
-            insp = q("SELECT * FROM inspections WHERE barcode = ?", (bc,))
+            insp = q("SELECT * FROM inspections WHERE barcode = :bc ORDER BY inspected_ts DESC", {"bc": bc})
             info_cards({"Part number": p.part_number, "Vehicle": p.vehicle_model, "Glass type": p.glass_type,
                         "Line": p.line, "Shift": p["shift"], "Market": p.market, "Order": p.order_id or "—"})
             if not insp.empty:
@@ -192,7 +243,7 @@ with tabs[1]:
                             f'<span class="wiq-note">confidence {r.confidence:.1%}</span>',
                             unsafe_allow_html=True)
             route = q("SELECT stage_no AS step, stage, scan_ts AS scanned FROM stage_scans "
-                      "WHERE barcode = ? ORDER BY stage_no", (bc,))
+                      "WHERE barcode = :bc ORDER BY stage_no, scan_ts", {"bc": bc})
             route["scanned"] = pd.to_datetime(route.scanned).dt.strftime("%d %b %Y, %H:%M")
             missing = sorted(set(range(1, 10)) - set(route.step))
             if missing:
@@ -203,36 +254,46 @@ with tabs[1]:
 
 # ---------------- Inspect image ----------------
 with tabs[2]:
-    st.markdown("#### Classify a surface defect")
-    st.markdown('<p class="wiq-note">Model: YOLOv8n classifier trained on the NEU surface defect images '
-                '(steel defects mapped to the closest glass defect type).</p>', unsafe_allow_html=True)
-    up = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png", "bmp"])
-    if up:
-        col_img, col_res = st.columns([1, 2])
-        col_img.image(up, width=240)
-        if not WEIGHTS.exists():
-            col_res.info("No model found. Run `python vision/train_defects.py`.")
+    st.markdown("#### Inspect a glass image")
+    st.markdown('<p class="wiq-note">Model: YOLOv8n classifier trained on 96 px patches from the '
+                'GlassCoverDefectDataset (real phone glass-cover images: point, line and area defects). '
+                'A full image is scanned window by window; a small image is classified as one patch.</p>',
+                unsafe_allow_html=True)
+    up = st.file_uploader("Upload a glass image", type=["jpg", "jpeg", "png", "bmp"])
+    sample_dir = ROOT / "assets" / "samples"
+    samples = sorted(sample_dir.glob("*.jpg")) if sample_dir.exists() else []
+    pick = st.selectbox("…or use a sample", ["—"] + [p.name for p in samples]) if samples else "—"
+    src_img = up if up else (sample_dir / pick if pick != "—" else None)
+    if src_img is not None:
+        if not GLASS_WEIGHTS.exists():
+            st.info("No glass model found. Run `python vision/prepare_glass.py`, then `python vision/train_glass.py`.")
         else:
             try:
+                import onnxruntime  # noqa: F401
                 from PIL import Image
-                from ultralytics import YOLO
             except ImportError:
-                col_res.info("Install the vision extras: `pip install -r requirements-vision.txt`")
+                st.info("Install onnxruntime: `pip install -r requirements.txt`")
             else:
-                model = YOLO(str(WEIGHTS))
-                res = model(Image.open(up).convert("RGB"), verbose=False)[0]
-                label = CLASS_MAP.get(res.names[res.probs.top1], res.names[res.probs.top1])
-                result = "SCRAP" if label in ("Edge Crack", "Stone/Inclusion") else "REWORK"
-                col_res.metric("Predicted defect", label)
-                col_res.caption(f"Model confidence: {float(res.probs.top1conf):.1%}")
+                model = load_model(str(GLASS_WEIGHTS))
+                img = Image.open(src_img).convert("L")
+                threshold = st.slider("Defect confidence threshold", 0.50, 0.98, 0.90, 0.01,
+                                      help="Higher = fewer false alarms, more missed defects (see README)")
+                findings, overlay = scan_glass(model, img, threshold)
+                col_img, col_res = st.columns([3, 2])
+                col_img.image(overlay, caption="Red = area, amber = line, teal = point", width="stretch")
+                counts = findings.label.value_counts().to_dict() if len(findings) else {}
+                result = "PASS" if not counts else ("SCRAP" if counts.get("area", 0) else "REWORK")
                 col_res.markdown(f"Disposition: {pill(result)}", unsafe_allow_html=True)
-                probs = pd.DataFrame({"defect": [CLASS_MAP.get(res.names[i], res.names[i])
-                                                 for i in range(len(res.names))],
-                                      "probability": res.probs.data.tolist()})
-                col_res.altair_chart(alt.Chart(probs).mark_bar(color=TEAL).encode(
-                    x=alt.X("probability:Q", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
-                    y=alt.Y("defect:N", sort="-x", title=None)).properties(height=180),
-                    use_container_width=True)
+                info = {"Windows flagged": len(findings)}
+                info.update({GLASS_LABELS[k]: v for k, v in counts.items()})
+                with col_res:
+                    info_cards(info)
+                if len(findings):
+                    col_res.dataframe(findings.assign(confidence=findings.confidence.round(3))
+                                      .rename(columns={"label": "Defect", "confidence": "Confidence",
+                                                       "x": "x", "y": "y"}),
+                                      hide_index=True, width="stretch", height=220)
+                col_res.caption("Disposition rule (demo): any area defect = scrap; only line or point defects = rework.")
 
 # ---------------- SPC ----------------
 with tabs[3]:
@@ -243,8 +304,8 @@ with tabs[3]:
         c[0].metric("Out-of-control furnace readings", len(ev))
         c[1].metric("Line with most alerts", short(ev.line.value_counts().idxmax()))
     if cap is not None:
-        worst = cap.sort_values("Cpk").iloc[0]
-        c[2].metric("Lowest Cpk (target ≥ 1.33)", f"{worst.Cpk:.2f}", help=f"{worst.line}, {worst.variable}")
+        worst = cap.sort_values("Ppk").iloc[0]
+        c[2].metric("Lowest Ppk (target ≥ 1.33)", f"{worst.Ppk:.2f}", help=f"{worst.line}, {worst.variable}")
 
     st.markdown("#### Furnace temperature control chart")
     meas = q("SELECT ts, line, value FROM process_measurements WHERE variable = 'furnace_temp_C'")
@@ -267,25 +328,31 @@ with tabs[3]:
     rules = alt.Chart(limits).mark_rule(strokeDash=[5, 4], color=GREY).encode(y="y:Q")
     labels = alt.Chart(limits).mark_text(align="left", dx=4, dy=-6, color=GREY).encode(
         y="y:Q", x=alt.value(0), text="label:N")
-    st.altair_chart((pts + rules + labels).properties(height=320), use_container_width=True)
+    st.altair_chart((pts + rules + labels).properties(height=320), width="stretch")
 
-    left, right = st.columns([3, 2])
-    with left:
-        st.markdown("#### Out-of-control readings")
-        if ev is not None:
-            evs = ev.sort_values("ts", ascending=False)[["ts", "line", "shift", "value", "UCL", "LCL"]]
-            st.dataframe(evs, hide_index=True, width="stretch", height=260, column_config={
-                "ts": "Time", "line": "Line", "shift": "Shift",
-                "value": st.column_config.NumberColumn("Temp (°C)", format="%.1f"),
-                "UCL": st.column_config.NumberColumn("UCL", format="%.1f"),
-                "LCL": st.column_config.NumberColumn("LCL", format="%.1f")})
-    with right:
-        st.markdown("#### Process capability")
-        if cap is not None:
-            st.dataframe(cap.sort_values("Cpk")[["line", "variable", "Cpk"]].rename(
-                columns={"line": "Line", "variable": "Variable"}), hide_index=True,
-                         width="stretch", height=260,
-                         column_config={"Cpk": st.column_config.NumberColumn("Cpk", format="%.2f")})
+    st.markdown("#### Out-of-control readings")
+    if ev is not None:
+        evs = ev.sort_values("ts", ascending=False)[["ts", "line", "shift", "value", "UCL", "LCL"]]
+        st.dataframe(evs, hide_index=True, width="stretch", height=250, column_config={
+            "ts": "Time", "line": "Line", "shift": "Shift",
+            "value": st.column_config.NumberColumn("Temp (°C)", format="%.1f"),
+            "UCL": st.column_config.NumberColumn("UCL", format="%.1f"),
+            "LCL": st.column_config.NumberColumn("LCL", format="%.1f")})
+    st.markdown("#### Process capability by line and variable")
+    study = csv("spc/capability_study.csv")
+    if study is not None:
+        st.dataframe(study.sort_values("Ppk")[["line", "variable", "Cp", "Cpk", "Pp", "Ppk", "ppm_out_of_spec"]],
+                     hide_index=True, width="stretch", height=250, column_config={
+                         "line": "Line", "variable": "Variable",
+                         "Cp": st.column_config.NumberColumn("Cp", format="%.2f"),
+                         "Cpk": st.column_config.NumberColumn("Cpk (within shift)", format="%.2f"),
+                         "Pp": st.column_config.NumberColumn("Pp", format="%.2f"),
+                         "Ppk": st.column_config.NumberColumn("Ppk (overall)", format="%.2f"),
+                         "ppm_out_of_spec": st.column_config.NumberColumn("Expected PPM out of spec", format="%.0f")})
+    rep = OUT / "spc" / "capability_report_tempering_L2.png"
+    if rep.exists():
+        st.markdown("#### Capability report – Tempering L2 furnace")
+        st.image(str(rep), width="stretch")
     st.markdown('<p class="wiq-note">Root cause and actions: docs/8D_report_tempering_L2.md</p>',
                 unsafe_allow_html=True)
 
@@ -343,3 +410,89 @@ with tabs[5]:
         st.dataframe(pl[pl.order_id == order].drop(columns="order_id"), hide_index=True, width="stretch",
                      column_config={"customer": "Customer", "market": "Market", "rack_id": "Rack",
                                     "barcode": "Part barcode", "part_number": "Part number"})
+
+# ---------------- Log data ----------------
+STAGES = ["Cutting", "Edge Grinding", "Ceramic Printing", "Bending & Tempering", "Lamination", "Coating",
+          "Assembly", "Inspection", "Packing"]
+DEFECTS = ["Scratch", "Bubble", "Stone/Inclusion", "Chip", "Edge Crack", "Print Defect"]
+
+
+def execute(sql, params):
+    with get_engine().begin() as c:
+        c.execute(text(sql), params)
+    st.cache_data.clear()
+
+
+def part_exists(barcode):
+    return not q("SELECT barcode FROM parts WHERE barcode = :bc", {"bc": barcode}).empty
+
+
+with tabs[6]:
+    st.markdown("#### Record production data")
+    st.markdown(f'<p class="wiq-note">Entries are written straight to the database ({describe()}). '
+                'Charts and reports update when you refresh the analytics.</p>', unsafe_allow_html=True)
+    now = datetime.now().replace(microsecond=0).isoformat()
+    a, b, c = st.columns(3)
+
+    with a, st.form("new_part", clear_on_submit=True):
+        st.markdown("**1 · Register a new part**")
+        catalog = q("SELECT part_number, vehicle_model, glass_type FROM part_catalog ORDER BY part_number")
+        pn = st.selectbox("Part number", catalog.part_number,
+                          format_func=lambda x: f"{x} · " + " ".join(
+                              catalog.loc[catalog.part_number == x, ["vehicle_model", "glass_type"]].iloc[0]))
+        line_sel = st.selectbox("Line", ["ARG Assembly L1", "Lamination Assembly L1", "Tempering Pre-Assembly L2",
+                                         "Coating Connection L1"])
+        shift_sel = st.selectbox("Shift", [1, 2, 3])
+        if st.form_submit_button("Create barcode", type="primary"):
+            last = q("SELECT MAX(CAST(SUBSTR(barcode, 3) AS INTEGER)) AS n FROM parts").n.iloc[0]
+            new_bc = f"FY{int(last) + 1}"
+            execute("INSERT INTO parts (barcode, part_number, line, shift, prod_date, order_id) "
+                    "VALUES (:bc, :pn, :ln, :sh, :d, NULL)",
+                    {"bc": new_bc, "pn": pn, "ln": line_sel, "sh": shift_sel, "d": now[:10]})
+            st.success(f"Created part {new_bc}")
+
+    with b, st.form("scan", clear_on_submit=True):
+        st.markdown("**2 · Record a stage scan**")
+        bc_scan = st.text_input("Part barcode", key="scan_bc").strip()
+        stage = st.selectbox("Stage", STAGES)
+        if st.form_submit_button("Save scan", type="primary"):
+            if not part_exists(bc_scan):
+                st.error("Barcode not found. Register the part first.")
+            elif not q("SELECT 1 FROM stage_scans WHERE barcode = :bc AND stage = :st",
+                       {"bc": bc_scan, "st": stage}).empty:
+                st.error(f"{bc_scan} already has a {stage} scan. One scan per stage.")
+            else:
+                execute("INSERT INTO stage_scans (barcode, stage_no, stage, scan_ts) VALUES (:bc, :no, :st, :ts)",
+                        {"bc": bc_scan, "no": STAGES.index(stage) + 1, "st": stage, "ts": now})
+                st.success(f"{stage} scan saved for {bc_scan}")
+
+    with c, st.form("inspect", clear_on_submit=True):
+        st.markdown("**3 · Record an inspection**")
+        bc_insp = st.text_input("Part barcode", key="insp_bc").strip()
+        result_sel = st.radio("Result", ["PASS", "REWORK", "SCRAP"], horizontal=True)
+        defect_sel = st.selectbox("Defect type (if not PASS)", ["—"] + DEFECTS)
+        if st.form_submit_button("Save inspection", type="primary"):
+            if not part_exists(bc_insp):
+                st.error("Barcode not found. Register the part first.")
+            elif result_sel != "PASS" and defect_sel == "—":
+                st.error("Choose a defect type for REWORK or SCRAP.")
+            else:
+                execute("INSERT INTO inspections (barcode, result, defect_type, confidence, inspected_ts) "
+                        "VALUES (:bc, :r, :d, 1.0, :ts)",
+                        {"bc": bc_insp, "r": result_sel, "d": None if result_sel == "PASS" else defect_sel,
+                         "ts": now})
+                st.success(f"Inspection saved for {bc_insp}: {result_sel}")
+
+    st.markdown("#### Latest entries")
+    l1, l2 = st.columns(2)
+    l1.dataframe(q("SELECT barcode, stage, scan_ts FROM stage_scans ORDER BY scan_ts DESC LIMIT 8"),
+                 hide_index=True, width="stretch",
+                 column_config={"barcode": "Barcode", "stage": "Stage", "scan_ts": "Scanned"})
+    l2.dataframe(q("SELECT barcode, result, defect_type, inspected_ts FROM inspections "
+                   "ORDER BY inspected_ts DESC LIMIT 8"), hide_index=True, width="stretch",
+                 column_config={"barcode": "Barcode", "result": "Result", "defect_type": "Defect",
+                                "inspected_ts": "Inspected"})
+    if st.button("Refresh analytics", icon=":material/refresh:"):
+        with st.spinner("Re-running validation, SPC, packing and MRP..."):
+            run_steps(ANALYTICS)
+        st.success("Analytics updated.")

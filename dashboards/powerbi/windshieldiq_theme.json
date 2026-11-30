@@ -1,0 +1,13 @@
+{
+  "name": "WindshieldIQ",
+  "dataColors": ["#1F7A8C", "#14213D", "#C0392B", "#7FB7BE", "#B7791F", "#5B6573", "#3D9970", "#9B59B6"],
+  "background": "#FFFFFF",
+  "foreground": "#14213D",
+  "tableAccent": "#1F7A8C",
+  "good": "#1E6B4A",
+  "neutral": "#B7791F",
+  "bad": "#C0392B",
+  "maximum": "#14213D",
+  "center": "#7FB7BE",
+  "minimum": "#E6F1F3"
+}

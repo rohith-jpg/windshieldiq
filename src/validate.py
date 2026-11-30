@@ -5,22 +5,23 @@ inspection, and out-of-order timestamps. Writes output/data_integrity_report.csv
 
 Run:  python src/validate.py
 """
-import sqlite3
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import get_engine  # noqa: E402
 OUT = ROOT / "output"
 N_STAGES = 9
 
 
 def run():
-    con = sqlite3.connect(DB)
+    con = get_engine()
     issues = []
 
-    dups = pd.read_sql("SELECT barcode, COUNT(*) n FROM parts GROUP BY barcode HAVING n > 1", con)
+    dups = pd.read_sql("SELECT barcode, COUNT(*) n FROM parts GROUP BY barcode HAVING COUNT(*) > 1", con)
     issues += [(b, "Duplicate barcode", f"{n} records") for b, n in dups.itertuples(index=False)]
 
     scans = pd.read_sql("SELECT barcode, stage_no, stage, scan_ts FROM stage_scans", con)
@@ -40,7 +41,6 @@ def run():
                              LEFT JOIN inspections i ON p.barcode = i.barcode
                              WHERE i.barcode IS NULL""", con)
     issues += [(b, "No inspection record", "") for b in no_insp.barcode]
-    con.close()
 
     report = pd.DataFrame(issues, columns=["barcode", "issue", "detail"])
     OUT.mkdir(exist_ok=True)

@@ -1,0 +1,63 @@
+{
+  "dataset": "GlassCoverDefectDataset (real phone glass-cover images), 96 px patches",
+  "val_patches": 1600,
+  "accuracy": 0.95,
+  "defect_vs_good": {
+    "recall": 0.9992,
+    "precision": 0.9983
+  },
+  "per_class": {
+    "area": {
+      "precision": 0.902,
+      "recall": 0.92,
+      "support": 400
+    },
+    "good": {
+      "precision": 0.997,
+      "recall": 0.995,
+      "support": 400
+    },
+    "line": {
+      "precision": 0.922,
+      "recall": 0.915,
+      "support": 400
+    },
+    "point": {
+      "precision": 0.98,
+      "recall": 0.97,
+      "support": 400
+    }
+  },
+  "classes": [
+    "area",
+    "good",
+    "line",
+    "point"
+  ],
+  "confusion_matrix": [
+    [
+      368,
+      1,
+      26,
+      5
+    ],
+    [
+      1,
+      398,
+      1,
+      0
+    ],
+    [
+      31,
+      0,
+      366,
+      3
+    ],
+    [
+      8,
+      0,
+      4,
+      388
+    ]
+  ]
+}

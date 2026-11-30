@@ -7,7 +7,7 @@ scanned part against the order, and writes a packing slip PDF with barcodes.
 Outputs: output/packing/packing_lists.csv, packing_exceptions.csv, slips/*.pdf
 Run:  python packing/mixed_packing.py
 """
-import sqlite3
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -19,7 +19,8 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import get_engine  # noqa: E402
 OUT = ROOT / "output" / "packing"
 RACK_CAPACITY = 20   # lites per rack (simulated)
 
@@ -60,14 +61,13 @@ def slip_pdf(order, racks, path):
 
 def run(max_slips=5):
     (OUT / "slips").mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB)
+    con = get_engine()
     orders = pd.read_sql("SELECT * FROM customer_orders", con)
     lines = pd.read_sql("SELECT * FROM order_lines", con)
     passed = pd.read_sql("""SELECT DISTINCT p.barcode, p.part_number, p.order_id, c.vehicle_model, c.glass_type
                             FROM parts p JOIN inspections i ON p.barcode = i.barcode
                             JOIN part_catalog c ON c.part_number = p.part_number
                             WHERE i.result = 'PASS'""", con)
-    con.close()
     passed = passed.drop_duplicates("barcode")
 
     packed, exceptions, slips = [], [], 0

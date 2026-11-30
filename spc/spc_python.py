@@ -2,13 +2,13 @@
 
 - I-MR chart for tempering furnace temperature (per line)
 - p-chart for daily defect rate (plant level)
-- Cp / Cpk for each process variable and line
+- Pp / Ppk (overall sigma) for each process variable and line; within-shift Cp/Cpk is in capability_study.py
 - Pareto chart of defect types
 - Out-of-control event list
 
 Outputs go to output/spc/.  Run:  python spc/spc_python.py
 """
-import sqlite3
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -18,7 +18,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import get_engine  # noqa: E402
 OUT = ROOT / "output" / "spc"
 
 # Spec limits (LSL, USL) per variable, simulated engineering specs
@@ -61,11 +62,10 @@ def cp_cpk(x, lsl, usl):
 
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB)
+    con = get_engine()
     meas = pd.read_sql("SELECT * FROM process_measurements", con, parse_dates=["ts"])
     insp = pd.read_sql("""SELECT i.*, p.line, p.shift, p.prod_date FROM inspections i
                           JOIN parts p ON p.barcode = i.barcode""", con)
-    con.close()
     insp = insp.drop_duplicates("barcode")
 
     # 1) I-MR per line for furnace temperature
@@ -115,7 +115,7 @@ def run():
         lsl, usl = SPECS[var]
         cp, cpk = cp_cpk(g.value, lsl, usl)
         cap.append((line, var, round(g.value.mean(), 2), round(g.value.std(), 3), round(cp, 2), round(cpk, 2)))
-    cap = pd.DataFrame(cap, columns=["line", "variable", "mean", "std", "Cp", "Cpk"])
+    cap = pd.DataFrame(cap, columns=["line", "variable", "mean", "std", "Pp", "Ppk"])
     cap.to_csv(OUT / "capability_cp_cpk.csv", index=False)
 
     # 4) Pareto of defect types
@@ -142,8 +142,8 @@ def run():
           f"({events.line.value_counts().to_dict()})")
     print("Days above p-chart UCL by line:", {k: v for k, v in out.items() if v})
     print(f"Plant defect rate: {p_bar:.2%}")
-    print("Lowest Cpk:")
-    print(cap.sort_values('Cpk').head(4).to_string(index=False))
+    print("Lowest Ppk:")
+    print(cap.sort_values('Ppk').head(4).to_string(index=False))
     print("Top defects:", defects.head(3).to_dict())
 
 

@@ -1,0 +1,31 @@
+{
+  "defect_images": 300,
+  "clean_images": 75,
+  "by_threshold": [
+    {
+      "threshold": 0.7,
+      "defect_images_caught": 299,
+      "clean_images_false_alarm": 25
+    },
+    {
+      "threshold": 0.8,
+      "defect_images_caught": 296,
+      "clean_images_false_alarm": 17
+    },
+    {
+      "threshold": 0.9,
+      "defect_images_caught": 288,
+      "clean_images_false_alarm": 12
+    },
+    {
+      "threshold": 0.95,
+      "defect_images_caught": 261,
+      "clean_images_false_alarm": 11
+    },
+    {
+      "threshold": 0.98,
+      "defect_images_caught": 229,
+      "clean_images_false_alarm": 4
+    }
+  ]
+}

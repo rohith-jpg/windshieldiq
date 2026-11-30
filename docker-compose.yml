@@ -1,0 +1,21 @@
+# App + PostgreSQL. Run: docker compose up --build   then open http://localhost:8501
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: windshieldiq
+      POSTGRES_DB: windshieldiq
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:windshieldiq@db:5432/windshieldiq
+    ports: ["8501:8501"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:

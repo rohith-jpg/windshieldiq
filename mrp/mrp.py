@@ -9,7 +9,7 @@
 Outputs: output/mrp/*.csv, output/mrp/sample_edi_850.txt
 Run:  python mrp/mrp.py
 """
-import sqlite3
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "windshieldiq.db"
+sys.path.insert(0, str(ROOT))
+from src.db import get_engine  # noqa: E402
 OUT = ROOT / "output" / "mrp"
 HORIZON_DAYS = 30
 Z_95 = 1.65          # service level 95%
@@ -26,13 +27,12 @@ TODAY = date(2026, 12, 1)   # planning date for the simulated data
 
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB)
+    con = get_engine()
     parts = pd.read_sql("SELECT DISTINCT barcode, part_number, prod_date FROM parts", con)
     bom = pd.read_sql("SELECT * FROM bom", con)
     inv = pd.read_sql("SELECT * FROM inventory", con)
     orders = pd.read_sql("SELECT * FROM customer_orders", con)
     lines = pd.read_sql("SELECT * FROM order_lines", con)
-    con.close()
 
     # 1) forecast: 7-day moving average of daily output per part
     daily = parts.groupby(["prod_date", "part_number"]).size().unstack(fill_value=0).sort_index()
