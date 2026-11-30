@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="WindshieldIQ – automotive glass quality and production analytics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14213D"/>
+      <stop offset="1" stop-color="#1F7A8C"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="300" rx="18" fill="url(#bg)"/>
+  <!-- windshield outline -->
+  <path d="M905 210 Q900 120 960 88 Q1060 62 1160 88 Q1220 120 1215 210 Q1060 228 905 210 Z" fill="url(#glass)" stroke="#E6F1F3" stroke-opacity="0.7" stroke-width="3"/>
+  <path d="M1010 110 L1040 170" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1065 102 L1080 132" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="5" stroke-linecap="round"/>
+  <!-- control chart -->
+  <polyline points="910,262 950,256 990,260 1030,252 1070,240 1100,236 1130,258 1170,255 1210,259" fill="none" stroke="#7FB7BE" stroke-width="3"/>
+  <circle cx="1070" cy="240" r="5" fill="#E8735F"/>
+  <circle cx="1100" cy="236" r="5" fill="#E8735F"/>
+  <line x1="905" y1="244" x2="1215" y2="244" stroke="#E6F1F3" stroke-opacity="0.6" stroke-dasharray="6 5"/>
+  <text x="64" y="118" fill="#FFFFFF" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">WindshieldIQ</text>
+  <text x="66" y="160" fill="#E6F1F3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24">Automotive glass quality &amp; production analytics</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF">
+    <rect x="66" y="196" width="150" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="141" y="218" text-anchor="middle">Barcode tracking</text>
+    <rect x="226" y="196" width="150" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="301" y="218" text-anchor="middle">Defect vision</text>
+    <rect x="386" y="196" width="90" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="431" y="218" text-anchor="middle">SPC</text>
+    <rect x="486" y="196" width="200" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="586" y="218" text-anchor="middle">Predictive maintenance</text>
+    <rect x="696" y="196" width="150" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="771" y="218" text-anchor="middle">Packing &amp; MRP</text>
+  </g>
+</svg>

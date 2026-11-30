@@ -1,6 +1,6 @@
 # 8D Report – Edge cracks and chips on Tempering Pre-Assembly L2
 
-*Portfolio exercise on SIMULATED data. Numbers come from `output/` after running `python run_all.py`.*
+*Based on simulated plant data. Numbers come from `output/` after running `python run_all.py`.*
 
 | | |
 |---|---|

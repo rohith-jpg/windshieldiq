@@ -39,7 +39,7 @@ def slip_pdf(order, racks, path):
         c.drawString(50, h - 50, f"PACKING SLIP  -  {order.order_id}")
         c.setFont("Helvetica", 10)
         c.drawString(50, h - 68, f"Customer: {order.customer}   Market: {order.market}   Due: {order.due_date}")
-        c.drawString(50, h - 82, f"Rack: {rack_id}   Lites: {len(items)}   (SIMULATED DATA - portfolio project)")
+        c.drawString(50, h - 82, f"Rack: {rack_id}   Lites: {len(items)}   (simulated data)")
         c.drawImage(barcode_png(rack_id), 380, h - 110, width=180, height=55)
         y = h - 130
         c.setFont("Helvetica-Bold", 9)

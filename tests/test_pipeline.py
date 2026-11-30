@@ -54,3 +54,8 @@ def test_mrp_flags_negative_inventory():
     assert "Negative inventory" in set(ab.issue)
     plan = pd.read_csv(OUT / "mrp" / "material_plan.csv")
     assert set(plan.action) <= {"OK", "REORDER NOW"}
+
+
+def test_out_of_control_events_have_valid_shifts():
+    ev = pd.read_csv(OUT / "spc" / "out_of_control_events.csv")
+    assert set(ev["shift"].unique()) <= {1, 2, 3}

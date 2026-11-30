@@ -77,7 +77,7 @@ def run():
                                  OUT / f"imr_furnace_{safe}.png")
         for i in ooc:
             r = g.iloc[i]
-            events.append((r.ts, line, r.shift, "furnace_temp_C", r.value, round(u, 2), round(l, 2)))
+            events.append((r["ts"], line, int(r["shift"]), "furnace_temp_C", r["value"], round(u, 2), round(l, 2)))
     events = pd.DataFrame(events, columns=["ts", "line", "shift", "variable", "value", "UCL", "LCL"])
     events.to_csv(OUT / "out_of_control_events.csv", index=False)
 

@@ -1,247 +1,42 @@
 ts,line,shift,variable,value,UCL,LCL
-2026-11-02 21:00:00,ARG Assembly L1,"<bound method NDFrame.shift of ts          2026-11-02 21:00:00
-line            ARG Assembly L1
-shift                         2
-variable         furnace_temp_C
-value                   652.077
-Name: 540, dtype: object>",furnace_temp_C,652.077,649.67,631.12
-2026-11-08 22:00:00,ARG Assembly L1,"<bound method NDFrame.shift of ts          2026-11-08 22:00:00
-line            ARG Assembly L1
-shift                         3
-variable         furnace_temp_C
-value                   649.758
-Name: 2944, dtype: object>",furnace_temp_C,649.758,649.67,631.12
-2026-11-25 04:00:00,Lamination Assembly L1,"<bound method NDFrame.shift of ts             2026-11-25 04:00:00
-line        Lamination Assembly L1
-shift                            3
-variable            furnace_temp_C
-value                      630.428
-Name: 9144, dtype: object>",furnace_temp_C,630.428,649.65,631.09
-2026-11-10 06:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-10 06:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         629.699
-Name: 3520, dtype: object>",furnace_temp_C,629.699,650.99,632.59
-2026-11-16 10:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-16 10:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         629.829
-Name: 5840, dtype: object>",furnace_temp_C,629.829,650.99,632.59
-2026-11-19 19:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-19 19:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         652.391
-Name: 7124, dtype: object>",furnace_temp_C,652.391,650.99,632.59
-2026-11-19 21:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-19 21:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         654.163
-Name: 7132, dtype: object>",furnace_temp_C,654.163,650.99,632.59
-2026-11-20 03:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 03:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         653.995
-Name: 7252, dtype: object>",furnace_temp_C,653.995,650.99,632.59
-2026-11-20 06:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 06:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         651.916
-Name: 7360, dtype: object>",furnace_temp_C,651.916,650.99,632.59
-2026-11-20 08:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 08:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         652.853
-Name: 7368, dtype: object>",furnace_temp_C,652.853,650.99,632.59
-2026-11-20 13:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 13:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         652.544
-Name: 7388, dtype: object>",furnace_temp_C,652.544,650.99,632.59
-2026-11-20 16:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 16:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         652.839
-Name: 7496, dtype: object>",furnace_temp_C,652.839,650.99,632.59
-2026-11-20 18:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 18:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         652.285
-Name: 7504, dtype: object>",furnace_temp_C,652.285,650.99,632.59
-2026-11-20 22:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 22:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         651.444
-Name: 7616, dtype: object>",furnace_temp_C,651.444,650.99,632.59
-2026-11-20 23:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-20 23:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         653.563
-Name: 7620, dtype: object>",furnace_temp_C,653.563,650.99,632.59
-2026-11-21 02:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 02:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                          652.17
-Name: 7632, dtype: object>",furnace_temp_C,652.17,650.99,632.59
-2026-11-21 06:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 06:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         652.955
-Name: 7744, dtype: object>",furnace_temp_C,652.955,650.99,632.59
-2026-11-21 08:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 08:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                          656.12
-Name: 7752, dtype: object>",furnace_temp_C,656.12,650.99,632.59
-2026-11-21 10:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 10:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         656.316
-Name: 7760, dtype: object>",furnace_temp_C,656.316,650.99,632.59
-2026-11-21 15:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 15:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         652.704
-Name: 7876, dtype: object>",furnace_temp_C,652.704,650.99,632.59
-2026-11-21 16:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 16:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         651.142
-Name: 7880, dtype: object>",furnace_temp_C,651.142,650.99,632.59
-2026-11-21 21:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-21 21:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         653.997
-Name: 7900, dtype: object>",furnace_temp_C,653.997,650.99,632.59
-2026-11-22 00:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 00:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         654.535
-Name: 8008, dtype: object>",furnace_temp_C,654.535,650.99,632.59
-2026-11-22 02:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 02:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                          651.93
-Name: 8016, dtype: object>",furnace_temp_C,651.93,650.99,632.59
-2026-11-22 03:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 03:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         651.804
-Name: 8020, dtype: object>",furnace_temp_C,651.804,650.99,632.59
-2026-11-22 04:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 04:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         655.212
-Name: 8024, dtype: object>",furnace_temp_C,655.212,650.99,632.59
-2026-11-22 05:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 05:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         651.136
-Name: 8028, dtype: object>",furnace_temp_C,651.136,650.99,632.59
-2026-11-22 10:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 10:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                          655.48
-Name: 8144, dtype: object>",furnace_temp_C,655.48,650.99,632.59
-2026-11-22 14:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-22 14:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         655.176
-Name: 8256, dtype: object>",furnace_temp_C,655.176,650.99,632.59
-2026-11-23 01:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 01:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         651.515
-Name: 8396, dtype: object>",furnace_temp_C,651.515,650.99,632.59
-2026-11-23 02:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 02:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         653.984
-Name: 8400, dtype: object>",furnace_temp_C,653.984,650.99,632.59
-2026-11-23 04:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 04:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         652.622
-Name: 8408, dtype: object>",furnace_temp_C,652.622,650.99,632.59
-2026-11-23 08:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 08:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         655.338
-Name: 8520, dtype: object>",furnace_temp_C,655.338,650.99,632.59
-2026-11-23 09:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 09:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         651.244
-Name: 8524, dtype: object>",furnace_temp_C,651.244,650.99,632.59
-2026-11-23 10:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 10:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                          650.99
-Name: 8528, dtype: object>",furnace_temp_C,650.99,650.99,632.59
-2026-11-23 12:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 12:00:00
-line        Tempering Pre-Assembly L2
-shift                               1
-variable               furnace_temp_C
-value                         651.421
-Name: 8536, dtype: object>",furnace_temp_C,651.421,650.99,632.59
-2026-11-23 18:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 18:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         652.907
-Name: 8656, dtype: object>",furnace_temp_C,652.907,650.99,632.59
-2026-11-23 20:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 20:00:00
-line        Tempering Pre-Assembly L2
-shift                               2
-variable               furnace_temp_C
-value                         651.167
-Name: 8664, dtype: object>",furnace_temp_C,651.167,650.99,632.59
-2026-11-23 22:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-23 22:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         652.332
-Name: 8768, dtype: object>",furnace_temp_C,652.332,650.99,632.59
-2026-11-24 01:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-24 01:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         654.832
-Name: 8780, dtype: object>",furnace_temp_C,654.832,650.99,632.59
-2026-11-24 05:00:00,Tempering Pre-Assembly L2,"<bound method NDFrame.shift of ts                2026-11-24 05:00:00
-line        Tempering Pre-Assembly L2
-shift                               3
-variable               furnace_temp_C
-value                         653.733
-Name: 8796, dtype: object>",furnace_temp_C,653.733,650.99,632.59
+2026-11-02 21:00:00,ARG Assembly L1,2,furnace_temp_C,652.077,649.67,631.12
+2026-11-08 22:00:00,ARG Assembly L1,3,furnace_temp_C,649.758,649.67,631.12
+2026-11-25 04:00:00,Lamination Assembly L1,3,furnace_temp_C,630.428,649.65,631.09
+2026-11-10 06:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,629.699,650.99,632.59
+2026-11-16 10:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,629.829,650.99,632.59
+2026-11-19 19:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,652.391,650.99,632.59
+2026-11-19 21:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,654.163,650.99,632.59
+2026-11-20 03:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,653.995,650.99,632.59
+2026-11-20 06:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,651.916,650.99,632.59
+2026-11-20 08:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,652.853,650.99,632.59
+2026-11-20 13:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,652.544,650.99,632.59
+2026-11-20 16:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,652.839,650.99,632.59
+2026-11-20 18:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,652.285,650.99,632.59
+2026-11-20 22:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,651.444,650.99,632.59
+2026-11-20 23:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,653.563,650.99,632.59
+2026-11-21 02:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,652.17,650.99,632.59
+2026-11-21 06:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,652.955,650.99,632.59
+2026-11-21 08:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,656.12,650.99,632.59
+2026-11-21 10:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,656.316,650.99,632.59
+2026-11-21 15:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,652.704,650.99,632.59
+2026-11-21 16:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,651.142,650.99,632.59
+2026-11-21 21:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,653.997,650.99,632.59
+2026-11-22 00:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,654.535,650.99,632.59
+2026-11-22 02:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,651.93,650.99,632.59
+2026-11-22 03:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,651.804,650.99,632.59
+2026-11-22 04:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,655.212,650.99,632.59
+2026-11-22 05:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,651.136,650.99,632.59
+2026-11-22 10:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,655.48,650.99,632.59
+2026-11-22 14:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,655.176,650.99,632.59
+2026-11-23 01:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,651.515,650.99,632.59
+2026-11-23 02:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,653.984,650.99,632.59
+2026-11-23 04:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,652.622,650.99,632.59
+2026-11-23 08:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,655.338,650.99,632.59
+2026-11-23 09:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,651.244,650.99,632.59
+2026-11-23 10:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,650.99,650.99,632.59
+2026-11-23 12:00:00,Tempering Pre-Assembly L2,1,furnace_temp_C,651.421,650.99,632.59
+2026-11-23 18:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,652.907,650.99,632.59
+2026-11-23 20:00:00,Tempering Pre-Assembly L2,2,furnace_temp_C,651.167,650.99,632.59
+2026-11-23 22:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,652.332,650.99,632.59
+2026-11-24 01:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,654.832,650.99,632.59
+2026-11-24 05:00:00,Tempering Pre-Assembly L2,3,furnace_temp_C,653.733,650.99,632.59

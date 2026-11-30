@@ -74,8 +74,17 @@ def run():
     print(classification_report(y_te, pred, digits=3))
     print(json.dumps(metrics, indent=2))
 
-    imp = pd.Series(model.feature_importances_, index=X.columns).sort_values()
-    imp.plot.barh(figsize=(7, 4), color="#33658a", title="Feature importance – failure model")
+    nice = {"air_temp_K": "Air temperature", "process_temp_K": "Process temperature", "rpm": "Rotational speed",
+            "torque_Nm": "Torque", "tool_wear_min": "Tool / wheel wear", "temp_diff_K": "Process – air temp gap",
+            "power_W": "Power (torque × speed)", "eq_Bending Machine": "Equipment: bending machine",
+            "eq_Grinding Head": "Equipment: grinding head", "eq_Tempering Furnace": "Equipment: tempering furnace"}
+    imp = pd.Series(model.feature_importances_, index=[nice.get(c, c) for c in X.columns]).sort_values()
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    ax.barh(imp.index, imp.values, color="#1F7A8C")
+    ax.set_title("What drives machine failure predictions", loc="left", fontsize=12, color="#14213D")
+    ax.set_xlabel("Feature importance (XGBoost gain share)")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
     plt.tight_layout()
     plt.savefig(OUT / "feature_importance.png", dpi=130)
     plt.close()

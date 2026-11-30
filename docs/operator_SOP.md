@@ -1,6 +1,6 @@
 # SOP – Logging inspections in WindshieldIQ (line operators)
 
-*Portfolio exercise. Applies to the WindshieldIQ demo app.*
+*Applies to the WindshieldIQ app.*
 
 **Purpose:** make sure every lite is scanned at each stage and every inspection is recorded, so quality data is complete and accurate.
 
