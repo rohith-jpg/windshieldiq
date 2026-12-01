@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://windshieldiq.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open the live app"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/rohith-jpg/windshieldiq/actions/workflows/ci.yml"><img src="https://github.com/rohith-jpg/windshieldiq/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
@@ -17,6 +21,9 @@
 stages by barcode, inspects glass images for defects, runs statistical process control (SPC) and capability
 studies, predicts machine failures, builds mixed packing orders, plans materials, and lets operators record
 scans and inspections live — all in one app for quality engineers, shift leads and line operators.
+
+**Live app: [windshieldiq.streamlit.app](https://windshieldiq.streamlit.app)** (free hosting; it may take
+about a minute to wake up, and data entered there resets when the app restarts).
 
 > [!NOTE]
 > **About the data.** Production, process, order and inventory data are **simulated** from the general
@@ -238,7 +245,7 @@ DAX measures are in `dashboards/powerbi/`.
 
 ## Deploy to Streamlit Community Cloud
 
-The app is set up for free hosting: it needs only `requirements.txt`, runs the glass model with ONNX Runtime,
+The live app runs at [windshieldiq.streamlit.app](https://windshieldiq.streamlit.app). The app is set up for free hosting: it needs only `requirements.txt`, runs the glass model with ONNX Runtime,
 and builds its own database on first launch.
 
 1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
@@ -296,7 +303,7 @@ charts and capability studies may be better served by Minitab or the R `qcc` pac
 | ✅ Implemented | PostgreSQL backend (SQLite still the default) and live data entry in the app |
 | ✅ Implemented | XGBoost failure model, mixed packing with barcode PDF slips, MRP plan, EDI 850 sample |
 | ✅ Implemented | Streamlit app (7 tabs), operator SOP, BI exports, 12 tests, CI on SQLite and PostgreSQL |
-| ✅ Ready | Streamlit Community Cloud deployment (files in place; needs the repo owner to click Deploy, steps above) |
+| ✅ Implemented | Public deployment on Streamlit Community Cloud: [windshieldiq.streamlit.app](https://windshieldiq.streamlit.app) |
 | 🟡 Partial | Power BI / Tableau: theme, DAX measures and build guide included; the `.pbix` and Tableau workbook are not built yet |
 | 🔲 Planned | Minitab version of the capability study (needs a Minitab licence) |
 | 🔲 Planned | Defect model trained on windshield images from a real line |
