@@ -158,8 +158,11 @@ def main():
     tables = build(rng)
     engine = get_engine()
     reset_schema(engine)
+    # PostgreSQL: multi-row INSERTs are fastest. SQLite: plain executemany, because older SQLite
+    # builds (as on Streamlit Community Cloud) cap the number of values in one statement.
+    multi = dict(method="multi", chunksize=2000) if engine.dialect.name == "postgresql" else dict(chunksize=5000)
     for name, df in tables.items():
-        df.to_sql(name, engine, if_exists="append", index=False, method="multi", chunksize=2000)
+        df.to_sql(name, engine, if_exists="append", index=False, **multi)
     for name, df in tables.items():
         print(f"{name:22s} {len(df):>8,} rows")
     print(f"Saved SIMULATED data to {describe()}")

@@ -142,7 +142,7 @@ if not has_data() or not (OUT / "bi" / "kpi_daily_line_shift.csv").exists():
         try:
             run_steps(["src/simulate.py"] + ANALYTICS)
         except subprocess.CalledProcessError as e:
-            st.error(f"Setup failed: {e.stderr.decode()[-800:]}")
+            st.error("Setup failed:\n\n" + e.stderr.decode().strip().splitlines()[-1][:600])
             st.stop()
     st.rerun()
 
